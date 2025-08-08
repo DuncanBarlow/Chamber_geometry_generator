@@ -223,7 +223,7 @@ def cart2polar(x):
     angular_coords = x * 0.0
     angular_coords[:,2] = np.sqrt(np.sum(x**2, axis=1))
     angular_coords[:,0] = np.acos(x[:,2] / angular_coords[:,2])
-    angular_coords[:,1] = np.sign(x[:,1]) * np.acos(x[:,0] / np.sqrt(x[:,0]**2 + x[:,1]**2))
+    angular_coords[:,1] = np.sign(x[:,1]) * np.acos(x[:,0] / np.sqrt(x[:,0]**2 + x[:,1]**2)) + np.pi
 
     return angular_coords
 
