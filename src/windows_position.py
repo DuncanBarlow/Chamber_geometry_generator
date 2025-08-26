@@ -234,7 +234,7 @@ def save2txt(method_name, angular_coords):
     f = open(save_location, "w")
 
     for iport in range(nports):
-        f.write("{:4.5f} {:4.5f} \n".format(angular_coords[iport, 0], angular_coords[iport, 1]))
+        f.write("{:4.9f} {:4.9f} \n".format(angular_coords[iport, 0], angular_coords[iport, 1]))
     f.close()
 
 
