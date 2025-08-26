@@ -222,8 +222,8 @@ def cart2polar(x):
 
     angular_coords = x * 0.0
     angular_coords[:,2] = np.sqrt(np.sum(x**2, axis=1))
-    angular_coords[:,0] = np.acos(x[:,2] / angular_coords[:,2])
-    angular_coords[:,1] = np.sign(x[:,1]) * np.acos(x[:,0] / np.sqrt(x[:,0]**2 + x[:,1]**2)) + np.pi
+    angular_coords[:,0] = np.arccos(x[:,2] / angular_coords[:,2])
+    angular_coords[:,1] = np.sign(x[:,1]) * np.arccos(x[:,0] / np.sqrt(x[:,0]**2 + x[:,1]**2)) + np.pi
 
     return angular_coords
 
@@ -234,7 +234,7 @@ def save2txt(method_name, angular_coords):
     f = open(save_location, "w")
 
     for iport in range(nports):
-        f.write("{:4.5f} {:4.5f} \n".format(angular_coords[iport, 0], angular_coords[iport, 1]))
+        f.write("{:4.9f} {:4.9f} \n".format(angular_coords[iport, 0], angular_coords[iport, 1]))
     f.close()
 
 
