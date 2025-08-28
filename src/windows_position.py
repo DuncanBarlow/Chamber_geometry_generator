@@ -2,7 +2,6 @@ import json
 from enum import Enum
 from pathlib import Path
 import sys
-
 import numpy as np
 from scipy.integrate import solve_ivp
 
