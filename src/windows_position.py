@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import numpy as np
 from scipy.integrate import solve_ivp
+import timeit
 
 
 class Method(Enum):
@@ -241,8 +242,13 @@ def main(argv):
     nports = int(argv[1])
     method_chamber_geometry = "cpm"
     print(Method.charged_particles.value, nports)
+
+    start = timeit.default_timer()
     windows_position = WindowsPosition(1.0, nports, Method.charged_particles)
     x = windows_position.compute_windows_position()
+    stop = timeit.default_timer()
+    print('Time: ', stop - start)
+
     angular_coords = cart2polar(x)
     save2txt(method_chamber_geometry, angular_coords)
 
