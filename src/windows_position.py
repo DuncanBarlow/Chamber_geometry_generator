@@ -206,9 +206,9 @@ class WindowsPosition:
             u,
             args=(ndim,),
             # t_eval=t,
-            method="BDF",
+            method="RK45",
             atol=1e-13,
-            rtol=1e-13,
+            rtol=1e-8,
         )
 
         x = output["y"][: n * ndim].reshape((n, ndim, -1))
